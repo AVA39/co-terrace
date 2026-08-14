@@ -782,6 +782,27 @@
   <style>@keyframes sl{0%{opacity:0;transform:scaleY(0);transform-origin:top}50%{opacity:1;transform:scaleY(1)}100%{opacity:0;transform:scaleY(1);transform-origin:bottom}}</style>
 </section>
 
+<!-- ════ UPCOMING EVENT BANNER ════ -->
+<section id="upcoming-event" style="background:linear-gradient(135deg,#0d1b3e 0%,#1a2a5e 60%,#0d3472 100%);padding:60px 0;">
+  <div class="container" style="display:flex;align-items:center;justify-content:space-between;gap:32px;flex-wrap:wrap;">
+    <div>
+      <div style="display:inline-block;background:#FFD740;color:#0d1b3e;font-size:.72rem;font-weight:900;padding:4px 14px;border-radius:100px;letter-spacing:.08em;margin-bottom:16px;">★ 次回開催イベント</div>
+      <h2 style="color:#FFD740;font-size:clamp(1.5rem,4vw,2.4rem);font-weight:900;line-height:1.25;margin-bottom:12px;">夏の夜の<br>こわ〜いおはなし会 👻</h2>
+      <p style="color:rgba(255,255,255,.9);font-size:.95rem;margin-bottom:20px;">本物の怪談師が語る、ちょっぴり怖くて不思議なおはなし。<br>怖くなったらギュッと手をつないでね。</p>
+      <div style="display:flex;flex-wrap:wrap;gap:12px 24px;font-size:.87rem;color:rgba(255,255,255,.85);margin-bottom:8px;">
+        <span>🕡 8月29日（金）17:30受付 / 18:00開始</span>
+        <span>📍 どんじゅう（守谷市百合ヶ丘1-2484-3）</span>
+        <span>👨‍👩‍👧 定員20名限定・親子参加</span>
+        <span>💴 お一人様 1,000円</span>
+      </div>
+      <p style="font-size:.78rem;color:#FFD740;font-weight:700;">※ 申し込み多数の場合は抽選となります</p>
+    </div>
+    <button onclick="applyEvent()" style="flex-shrink:0;background:#FFD740;color:#0d1b3e;font-size:1.05rem;font-weight:900;padding:20px 40px;border:none;border-radius:100px;cursor:pointer;box-shadow:0 6px 32px rgba(255,215,64,.4);transition:transform .2s,box-shadow .2s;white-space:nowrap;" onmouseover="this.style.transform='translateY(-3px)';this.style.boxShadow='0 10px 40px rgba(255,215,64,.55)'" onmouseout="this.style.transform='none';this.style.boxShadow='0 6px 32px rgba(255,215,64,.4)'">
+      👻 今すぐ申し込む
+    </button>
+  </div>
+</section>
+
 <!-- ════ BACKGROUND & VISION ════ -->
 <section id="background">
   <div class="container">
@@ -1445,12 +1466,42 @@
 <!-- TOAST -->
 <div id="toast">🌸 送信完了！ご連絡をお待ちください。</div>
 
+<!-- STICKY EVENT BAR -->
+<div id="sticky-event-bar" style="position:fixed;bottom:0;left:0;right:0;z-index:500;background:linear-gradient(90deg,#0d1b3e,#1a2a5e);color:#fff;display:flex;align-items:center;justify-content:space-between;padding:12px 24px;gap:16px;box-shadow:0 -4px 24px rgba(0,0,0,.35);transform:translateY(100%);transition:transform .4s ease;">
+  <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;">
+    <span style="background:#FFD740;color:#0d1b3e;font-size:.7rem;font-weight:900;padding:3px 10px;border-radius:100px;white-space:nowrap;">8/29開催</span>
+    <span style="font-weight:700;font-size:.95rem;">👻 夏の夜のこわ〜いおはなし会</span>
+    <span style="font-size:.8rem;color:rgba(255,255,255,.75);white-space:nowrap;">定員20名・1,000円・守谷市</span>
+  </div>
+  <button onclick="applyEvent()" style="background:#FFD740;color:#0d1b3e;font-weight:900;font-size:.9rem;padding:10px 24px;border:none;border-radius:100px;cursor:pointer;white-space:nowrap;flex-shrink:0;">今すぐ申し込む →</button>
+</div>
+
 <script>
   // Scroll fade-in
   const obs = new IntersectionObserver(es => {
     es.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
   }, { threshold: 0.12 });
   document.querySelectorAll('.fade-in').forEach(el => obs.observe(el));
+
+  // Sticky event bar — hero通過後に表示、フォームが見えたら隠す
+  const stickyBar = document.getElementById('sticky-event-bar');
+  const heroSec   = document.getElementById('hero');
+  const contactSec = document.getElementById('contact');
+  const barObs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.target === heroSec)    stickyBar.style.transform = e.isIntersecting ? 'translateY(100%)' : 'translateY(0)';
+      if (e.target === contactSec) stickyBar.style.transform = e.isIntersecting ? 'translateY(100%)' : 'translateY(0)';
+    });
+  }, { threshold: 0.1 });
+  barObs.observe(heroSec);
+  barObs.observe(contactSec);
+
+  // イベント申し込み — フォームまでスクロールしてイベントを自動選択
+  function applyEvent() {
+    const sel = document.querySelector('select[name="event"]');
+    if (sel) sel.value = '👻 夏の夜のこわ〜いおはなし会（8月29日）';
+    document.getElementById('contact').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
 
   // Scroll top button
   const btn = document.getElementById('scroll-top');
