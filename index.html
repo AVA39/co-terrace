@@ -1335,17 +1335,48 @@
     });
   });
 
-  // Form submit
-  document.getElementById('contactForm').addEventListener('submit', function(e) {
+  // Form submit — Formspree
+  const FORMSPREE_ID = 'mwleqbeg';
+  document.getElementById('contactForm').addEventListener('submit', async function(e) {
     e.preventDefault();
-    if (!this.name.value.trim() || !this.email.value.trim()) {
+    if (!this.elements['name'].value.trim() || !this.elements['email'].value.trim()) {
       alert('お名前とメールアドレスは必須です。');
       return;
     }
-    const toast = document.getElementById('toast');
-    toast.classList.add('show');
-    setTimeout(() => toast.classList.remove('show'), 4000);
-    this.reset();
+    const btn = this.querySelector('.submit-btn');
+    btn.disabled = true;
+    btn.textContent = '送信中...';
+    // チェックボックス（複数値）を配列で収集
+    const formData = new FormData(this);
+    const data = {};
+    formData.forEach((val, key) => {
+      if (data[key] !== undefined) {
+        data[key] = [].concat(data[key], val);
+      } else {
+        data[key] = val;
+      }
+    });
+    try {
+      const res = await fetch(`https://formspree.io/f/${FORMSPREE_ID}`, {
+        method: 'POST',
+        headers: { 'Accept': 'application/json', 'Content-Type': 'application/json' },
+        body: JSON.stringify(data)
+      });
+      if (res.ok) {
+        const toast = document.getElementById('toast');
+        toast.classList.add('show');
+        setTimeout(() => toast.classList.remove('show'), 4000);
+        this.reset();
+      } else {
+        const json = await res.json().catch(() => ({}));
+        alert(json.error || '送信に失敗しました。もう一度お試しください。');
+      }
+    } catch {
+      alert('通信エラーが発生しました。もう一度お試しください。');
+    } finally {
+      btn.disabled = false;
+      btn.textContent = '🌸 申し込みを送信する';
+    }
   });
 </script>
 </body>
