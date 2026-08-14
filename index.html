@@ -24,24 +24,64 @@
 
   <!-- JSON-LD 構造化データ -->
   <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "Organization",
-    "name": "Co-Terrace",
-    "alternateName": "コテラス",
-    "description": "子育て世帯の孤立を防ぎ、親同士・子ども・地域がつながる温かいコミュニティ。自然体験・親子イベント・地域食堂などを通じて茨城県で活動。",
-    "url": "https://ava39.github.io/co-terrace/",
-    "address": {
-      "@type": "PostalAddress",
-      "addressRegion": "茨城県",
-      "addressCountry": "JP"
+  [
+    {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "name": "Co-Terrace",
+      "alternateName": "コテラス",
+      "description": "子育て世帯の孤立を防ぎ、親同士・子ども・地域がつながる温かいコミュニティ。自然体験・親子イベント・地域食堂などを通じて茨城県で活動。",
+      "url": "https://ava39.github.io/co-terrace/",
+      "address": {
+        "@type": "PostalAddress",
+        "addressRegion": "茨城県",
+        "addressCountry": "JP"
+      },
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "contactType": "customer support",
+        "availableLanguage": "Japanese"
+      }
     },
-    "contactPoint": {
-      "@type": "ContactPoint",
-      "contactType": "customer support",
-      "availableLanguage": "Japanese"
+    {
+      "@context": "https://schema.org",
+      "@type": "Event",
+      "name": "夏の夜のこわ〜いおはなし会",
+      "description": "本物の怪談師が語る、ちょっぴり怖くて不思議なおはなし。親子でドキドキ！夏のひんやり体験。定員20名限定・抽選あり。",
+      "startDate": "2026-08-29T18:00:00+09:00",
+      "doorTime": "2026-08-29T17:30:00+09:00",
+      "eventStatus": "https://schema.org/EventScheduled",
+      "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+      "location": {
+        "@type": "Place",
+        "name": "どんじゅう",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "百合ヶ丘1-2484-3",
+          "addressLocality": "守谷市",
+          "addressRegion": "茨城県",
+          "addressCountry": "JP"
+        }
+      },
+      "organizer": {
+        "@type": "Organization",
+        "name": "Co-Terrace",
+        "url": "https://ava39.github.io/co-terrace/"
+      },
+      "offers": {
+        "@type": "Offer",
+        "price": "1000",
+        "priceCurrency": "JPY",
+        "availability": "https://schema.org/LimitedAvailability",
+        "url": "https://ava39.github.io/co-terrace/#contact"
+      },
+      "maximumAttendeeCapacity": 20,
+      "audience": {
+        "@type": "Audience",
+        "audienceType": "親子（子育て世帯）"
+      }
     }
-  }
+  ]
   </script>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -339,6 +379,30 @@
       font-size: .73rem; font-weight: 700; border-radius: 100px;
       white-space: nowrap;
     }
+    /* 特別イベントカード */
+    .ev-card.featured {
+      background: linear-gradient(135deg, #0d1b3e 0%, #1a2a5e 50%, #0d3472 100%);
+      border-left: 5px solid #FFD740;
+      color: #fff;
+      position: relative; overflow: hidden;
+    }
+    .ev-card.featured::before {
+      content: '★ 次回開催イベント';
+      position: absolute; top: 12px; right: 16px;
+      background: #FFD740; color: #0d1b3e;
+      font-size: .68rem; font-weight: 900; padding: 4px 12px;
+      border-radius: 100px; letter-spacing: .05em;
+    }
+    .ev-card.featured h3 { color: #FFD740; font-size: 1.15rem; }
+    .ev-card.featured p  { color: rgba(255,255,255,.85); }
+    .ev-card.featured .ev-num { color: #FFD740; }
+    .ev-card.featured .ev-tag { background: #FFD740; color: #0d1b3e; }
+    .ev-card.featured .ev-meta {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 8px 20px;
+      margin-top: 10px; font-size: .83rem; color: rgba(255,255,255,.9);
+    }
+    .ev-card.featured .ev-meta span { display: flex; align-items: center; gap: 6px; }
+    .ev-card.featured:hover { background: linear-gradient(135deg, #162245 0%, #1e3270 50%, #0f3d85 100%); }
 
     /* ── STEPS ── */
     #howto { background: linear-gradient(145deg, var(--cream2), var(--cream3)); }
@@ -1083,6 +1147,22 @@
       <div class="divider"></div>
     </div>
     <div class="ev-list">
+      <!-- 特別イベント -->
+      <div class="ev-card featured fade-in">
+        <div class="ev-num">👻</div>
+        <div style="flex:1;">
+          <h3>夏の夜のこわ〜いおはなし会</h3>
+          <p>本物の怪談師が語る、ちょっぴり怖くて不思議なおはなし。怖くなったらギュッと手をつないでね。某有名怪談士さんがやってくる！</p>
+          <div class="ev-meta">
+            <span>🕡 8月29日（金）受付17:30 / 開始18:00</span>
+            <span>📍 どんじゅう（守谷市百合ヶ丘1-2484-3）</span>
+            <span>👨‍👩‍👧 定員20名限定（親子参加）</span>
+            <span>💴 お一人様 1,000円 ※抽選あり</span>
+          </div>
+        </div>
+        <div class="ev-tag">8/29開催</div>
+      </div>
+
       <div class="ev-card fade-in">
         <div class="ev-num">01</div>
         <div>
@@ -1317,6 +1397,17 @@
               <option>スタッフ・ボランティアとして参加したい</option>
               <option>まずは見学してみたい</option>
               <option>その他</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group full">
+            <label>参加希望イベント</label>
+            <select name="event">
+              <option value="">選択してください</option>
+              <option>👻 夏の夜のこわ〜いおはなし会（8月29日）</option>
+              <option>通常イベント・交流会</option>
+              <option>まだ決めていない</option>
             </select>
           </div>
         </div>
